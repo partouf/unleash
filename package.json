@@ -1,5 +1,5 @@
 {
-  "name": "unleash-server",
+  "name": "unleash-server-openapi",
   "type": "module",
   "description": "Unleash is an enterprise ready feature flag service. It provides different strategies for handling feature flags.",
   "version": "8.4.0",
@@ -24,7 +24,7 @@
     "url": "https://github.com/Unleash/unleash.git"
   },
   "bugs": {
-    "url": "https://github.com/unleash/unleash/issues"
+    "url": "https://github.com/partouf/unleash/issues"
   },
   "types": "./dist/lib/server-impl.d.ts",
   "engines": {
