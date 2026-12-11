@@ -40,6 +40,7 @@ jobs:
       - name: Publish to npm
         env:
           NPM_CONFIG_PROVENANCE: true
+          NPM_CONFIG_LOGLEVEL: verbose
         run: |
           LATEST=$(npm show unleash-server-openapi version)
           TAG=$(node scripts/npm-tag.js $LATEST)
