@@ -40,8 +40,7 @@ jobs:
       - name: Publish to npm
         env:
           NPM_CONFIG_PROVENANCE: true
-          NODE_AUTH_TOKEN: ${{ secrets.NPMJSCIPUBLISH }}
         run: |
-          LATEST=$(npm show unleash-server version)
+          LATEST=$(npm show unleash-server-openapi version)
           TAG=$(node scripts/npm-tag.js $LATEST)
           npm publish --tag ${TAG:-latest}
