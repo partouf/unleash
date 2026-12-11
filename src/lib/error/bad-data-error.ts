@@ -7,11 +7,21 @@ type ValidationErrorDescription = {
     path?: string;
 };
 
+const MAX_DISPLAYED_VALUE_LENGTH = 10_000;
+const VALUE_NOT_DISPLAYABLE = '[value too large or deeply nested to display]';
+
+// Newer Node versions (26+) can stringify values nested deeply enough to
+// overflow the stack on older ones, so cap the length explicitly instead of
+// relying on the engine to throw.
 const safeStringify = (value: unknown): string => {
     try {
-        return JSON.stringify(value);
+        const result = JSON.stringify(value);
+        return result !== undefined &&
+            result.length > MAX_DISPLAYED_VALUE_LENGTH
+            ? VALUE_NOT_DISPLAYABLE
+            : result;
     } catch {
-        return '[value too large or deeply nested to display]';
+        return VALUE_NOT_DISPLAYABLE;
     }
 };
 
